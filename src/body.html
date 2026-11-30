@@ -9,6 +9,40 @@
 #installBtn{display:none;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:var(--accent);color:#04201b;font:700 12px "Space Grotesk",Inter,sans-serif;letter-spacing:.05em;white-space:nowrap}
 #installBtn svg{width:15px;height:15px}
 .brand{white-space:nowrap}
+#topBack{display:none;color:var(--accent);flex:none}
+body.in-page #topBack{display:grid}
+body.in-page #top{z-index:26;background:linear-gradient(180deg,#05080f 70%,rgba(5,8,15,0))}
+html[data-ui=pc] body.in-page #tabs{z-index:27}
+.back{display:inline-flex;align-items:center;gap:7px;color:var(--accent);font-weight:600;font-size:14.5px;padding:8px 14px 8px 10px;margin:0 0 14px -4px;border-radius:12px;background:rgba(46,230,197,.08);border:1px solid rgba(46,230,197,.25)}
+.back:active{transform:scale(.97)}
+.sheet header .done::before{content:"← ";}
+@media(max-width:440px){html[data-ui=mobile] #installTxt{display:none}html[data-ui=mobile] #installBtn{padding:7px 10px}body.in-page .brand small{display:none}}
+/* ===== GAP PC : navigation en haut, rail d'outils à gauche, panneaux latéraux persistants ===== */
+html[data-ui=pc]{--tab:0px}
+html[data-ui=pc] #tabs{top:calc(var(--st) + 12px);bottom:auto;left:50%;right:auto;transform:translateX(-50%);height:44px;padding:3px;border:1px solid var(--line);border-radius:14px;background:rgba(12,19,34,.92);gap:2px}
+html[data-ui=pc] #tabs button{flex:none;flex-direction:row;gap:7px;padding:0 16px;font-size:13.5px;border-radius:11px}
+html[data-ui=pc] #tabs button.on{background:rgba(46,230,197,.13)}
+html[data-ui=pc] #tabs button svg{width:17px;height:17px}
+html[data-ui=pc] #ticker{bottom:0}
+html[data-ui=pc] #fabs{left:16px;right:auto;top:calc(var(--st) + 76px);bottom:auto}
+html[data-ui=pc] .sheet{top:calc(var(--st) + 76px);bottom:calc(var(--ticker) + 14px);max-height:none;width:400px;left:auto;right:16px;border-radius:18px;border:1px solid var(--line);transform:translateX(calc(100% + 32px));padding-bottom:0}
+html[data-ui=pc] .sheet.on{transform:none}
+html[data-ui=pc] #sLayers,html[data-ui=pc] #sFilters,html[data-ui=pc] #sNear{left:76px;right:auto;transform:translateX(calc(-100% - 96px))}
+html[data-ui=pc] #sLayers.on,html[data-ui=pc] #sFilters.on,html[data-ui=pc] #sNear.on{transform:none}
+html[data-ui=pc] .sheet .grab,html[data-ui=pc] .scrim{display:none}
+html[data-ui=pc] .sheet .body{flex:1}
+html[data-ui=pc] .page{padding:calc(var(--st) + 80px) 28px calc(var(--ticker) + 28px)}
+html[data-ui=pc] .page .wrap{max-width:1100px}
+html[data-ui=pc] #near{left:76px;top:auto;bottom:calc(var(--ticker) + 14px)}
+html[data-ui=pc] #banner{left:492px;right:432px;width:auto;transform:none;top:calc(var(--st) + 76px)}
+html[data-ui=pc] #pickhint{top:calc(var(--st) + 70px)}
+html[data-ui=pc] .kbd{display:inline}
+.kbd{display:none;font:600 10.5px Inter;color:var(--mute);border:1px solid var(--line);border-radius:5px;padding:1px 5px;margin-left:6px}
+.vcard{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.vcard.cur{border-color:var(--accent)}
+.vcard h3{margin:0 0 4px;font-size:17px;display:flex;align-items:center;gap:8px}
+.vcard p{margin:0 0 12px;color:var(--mute);font-size:13.5px;line-height:1.5}
+.vcard .badge2{font:700 10.5px Inter;letter-spacing:.06em;padding:3px 7px;border-radius:6px;background:rgba(46,230,197,.15);color:var(--accent)}
 @media(max-width:440px){.brand{font-size:15px}.brand small{display:none}.brand svg{width:26px;height:26px}#top{gap:8px}.pill{padding:6px 9px;font-size:11px}}
 .steps{margin:0;padding-left:20px;line-height:1.8;font-size:14.5px}
 </style>
@@ -18,12 +52,13 @@
 <div id="globe"></div>
 
 <div id="top">
+  <button id="topBack" class="ibtn" data-back aria-label="Retour" title="Retour (Échap)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></button>
   <div class="brand h">
     <svg width="30" height="30" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="13" stroke="#2ee6c5" stroke-width="2"/><ellipse cx="16" cy="16" rx="6" ry="13" stroke="#2ee6c5" stroke-width="1.5" opacity=".6"/><path d="M3.5 12h25M3.5 20h25" stroke="#2ee6c5" stroke-width="1.5" opacity=".6"/><circle cx="22.5" cy="10" r="3.2" fill="#ff4d5e" stroke="#05080f" stroke-width="1.5"/></svg>
     <div>GLOBAL ALERT<small>THE WORLD, LIVE & MAPPED</small></div>
   </div>
   <div class="grow"></div>
-  <button id="installBtn" aria-label="Installer l'application GAP"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>GAP</button>
+  <button id="installBtn" aria-label="Choisir ou installer GAP PC / GAP mobile"><svg id="installIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span id="installTxt">GAP</span></button>
   <span id="status" class="pill off"><span class="dot"></span><span id="statusTxt">…</span></span>
 </div>
 <div id="banner"></div>
@@ -31,10 +66,10 @@
 <div id="pickhint">Touchez le globe pour choisir votre lieu</div>
 
 <div id="fabs">
-  <button class="fab" id="fNear" title="Près de vous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg></button>
+  <button class="fab" id="fNear" title="Près de vous (N)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg></button>
   <button class="fab" id="fMode" title="Mode d'affichage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg></button>
-  <button class="fab" id="fFilter" title="Filtres"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span class="badge" id="fBadge" style="display:none"></span></button>
-  <button class="fab" id="fLayers" title="Couches"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 2 10 5-10 5L2 7l10-5Z"/><path d="m2 12 10 5 10-5M2 17l10 5 10-5"/></svg></button>
+  <button class="fab" id="fFilter" title="Filtres (F)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span class="badge" id="fBadge" style="display:none"></span></button>
+  <button class="fab" id="fLayers" title="Couches (L)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 2 10 5-10 5L2 7l10-5Z"/><path d="m2 12 10 5 10-5M2 17l10 5 10-5"/></svg></button>
 </div>
 
 <div id="ticker"><div class="lab">FLASH INFO <button id="tickPause" aria-label="Pause">❚❚</button></div><div id="tickwrap"><div id="tick"></div></div></div>
@@ -46,9 +81,9 @@
   <button data-tab="sources"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>Sources</button>
 </nav>
 
-<section class="page" id="p-flux"><div class="wrap"><h1 class="h">Flux mondial</h1><div class="sub" id="fluxSub"></div><div id="fluxBody"></div></div></section>
-<section class="page" id="p-tableau"><div class="wrap"><h1 class="h">Tableau de bord</h1><div class="sub" id="dashSub"></div><div id="dash"></div></div></section>
-<section class="page" id="p-sources"><div class="wrap"><h1 class="h">Sources & connecteurs</h1><div class="sub">État réel de chaque connecteur. « LIVE » n'est affiché que si la dernière collecte a effectivement réussi et date de moins de 30 minutes.</div><div id="srcs"></div></div></section>
+<section class="page" id="p-flux"><div class="wrap"><button class="back" data-back aria-label="Retour"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Retour</button><h1 class="h">Flux mondial</h1><div class="sub" id="fluxSub"></div><div id="fluxBody"></div></div></section>
+<section class="page" id="p-tableau"><div class="wrap"><button class="back" data-back aria-label="Retour"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Retour</button><h1 class="h">Tableau de bord</h1><div class="sub" id="dashSub"></div><div id="dash"></div></div></section>
+<section class="page" id="p-sources"><div class="wrap"><button class="back" data-back aria-label="Retour"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Retour</button><h1 class="h">Sources & connecteurs</h1><div class="sub">État réel de chaque connecteur. « LIVE » n'est affiché que si la dernière collecte a effectivement réussi et date de moins de 30 minutes.</div><div id="srcs"></div></div></section>
 <section class="page" id="p-report"><div class="wrap" id="report"></div></section>
 
 <div class="scrim" id="scrim"></div>
@@ -59,7 +94,7 @@
   <footer><button class="btn sec" data-close style="flex:0 0 auto;padding-left:18px;padding-right:18px">✕</button><button class="btn pri" id="evFull">Voir le rapport complet ›</button></footer></div>
 <div class="sheet" id="sNear"><div class="grab"></div><header><h2 class="h">Près de vous</h2><button class="done" data-close>Fermer</button></header><div class="body" id="nearBody"></div></div>
 <div class="sheet" id="sCountry"><div class="grab"></div><header><h2 class="h" id="cTitle"></h2><button class="done" data-close>Fermer</button></header><div class="body" id="cBody"></div></div>
-<div class="sheet" id="sInstall"><div class="grab"></div><header><h2 class="h">Installer GAP</h2><button class="done" data-close>Fermer</button></header><div class="body" id="installBody"></div></div>
+<div class="sheet" id="sInstall"><div class="grab"></div><header><h2 class="h">GAP PC ou GAP mobile</h2><button class="done" data-close>Fermer</button></header><div class="body" id="installBody"></div></div>
 <div id="tip"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
@@ -351,7 +386,7 @@ function renderAll(){
   const on=id=>$('#p-'+id).classList.contains('on');
   if(on('flux')) renderFeed(); if(on('tableau')) renderDash(); if(on('sources')) renderSources();
 }
-function saveUrl(){ try{ const q=new URLSearchParams(); q.set('layers',[...S.layers].join(',')); if(S.filters.period!==7) q.set('t',S.filters.period); history.replaceState(null,'',location.pathname+'?'+q+location.hash); }catch(e){} try{localStorage.setItem('ga_layers2',JSON.stringify([...S.layers]));}catch(e){} }
+function saveUrl(){ try{ const q=new URLSearchParams(); q.set('ui',UI); q.set('layers',[...S.layers].join(',')); if(S.filters.period!==7) q.set('t',S.filters.period); history.replaceState(null,'',location.pathname+'?'+q+location.hash); }catch(e){} try{localStorage.setItem('ga_layers2',JSON.stringify([...S.layers]));}catch(e){} }
 function renderStatus(){
   const st=$('#status'), tx=$('#statusTxt'), b=$('#banner'), ok=Object.values(S.status).filter(c=>c.state==='ok');
   const age=Date.now()-S.generated;
@@ -474,7 +509,7 @@ function openEvent(e){
   openSheet('sEvent'); if(e.lat!=null) flyTo(e);
 }
 function stopRotate(){ try{ G.controls().autoRotate=false; }catch(e){} }
-function flyTo(e){ stopRotate(); const a=G.pointOfView().altitude; G.pointOfView({lat:e.lat-(innerWidth<900?6*Math.min(1,a):0),lng:e.lng,altitude:Math.min(a,1.2)},700); }
+function flyTo(e){ stopRotate(); const a=G.pointOfView().altitude; G.pointOfView({lat:e.lat-(UI==='mobile'?6*Math.min(1,a):0),lng:e.lng-(UI==='pc'?8*Math.min(1,a):0),altitude:Math.min(a,1.2)},700); }
 $('#evFull').onclick=()=>{ if(S.sel) location.hash='ev-'+S.sel.sid; };
 
 /* ============ Rapport complet ============ */
@@ -486,7 +521,7 @@ async function renderReport(e){
     ? e.track.slice().reverse().map(([t,la,ln,m])=>`<div><b>${fmtDate(t)}</b> — position ${la}, ${ln}${m!=null?` · ${m} ${esc(e.magUnit||'')}`:''}</div>`).join('')
     : `<div><b>${fmtDate(e.t)}</b> — ${e.upcoming?'date prévue':'événement enregistré'} (${esc(e.sources[0]?.n||'')})</div>${T(e.updated)!==e.t?`<div><b>${fmtDate(e.updated)}</b> — dernière mise à jour de la source</div>`:''}`;
   $('#report').innerHTML=`
-   <button class="back" onclick="history.length>1?history.back():(location.hash='')">‹ Retour au globe</button>
+   <button class="back" data-back aria-label="Retour"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Retour</button>
    <div class="ev-tags"><span class="tag" style="background:${c.c};color:#0b0f19">${esc(c.famName)} › ${esc(c.n)}</span><span class="tag" style="background:${s.c};color:#0b0f19">Gravité ${e.sev||'?'} · ${s.n}</span></div>
    <h1 class="h">${esc(e.title)}</h1><div class="sub">${esc(e.place||'')}${e.country&&e.place!==e.country?' · '+esc(e.country):''}</div>
    <div class="card2"><h4>Résumé objectif</h4><p style="margin:0;line-height:1.55;font-size:14.5px">${summary(e)}</p></div>
@@ -612,23 +647,41 @@ function renderNear(){
 try{ const m=JSON.parse(localStorage.getItem('ga_me')||'null'); if(m&&Number.isFinite(m.lat)) S.me=m; S.radius=+localStorage.getItem('ga_radius')||100; }catch(e){}
 
 /* ============ Feuilles & navigation ============ */
-function openSheet(id){ closeSheets(true); $('#scrim').classList.add('on'); $('#'+id).classList.add('on'); }
-function closeSheets(keep){ document.querySelectorAll('.sheet.on').forEach(s=>s.classList.remove('on')); if(!keep) $('#scrim').classList.remove('on'); }
+const UI = document.documentElement.dataset.ui==='pc' ? 'pc' : 'mobile';
+const LEFT = new Set(['sLayers','sFilters','sNear']);
+function openSheet(id){
+  if(UI==='pc'){ document.querySelectorAll('.sheet.on').forEach(s=>{ if(LEFT.has(s.id)===LEFT.has(id)) s.classList.remove('on'); }); $('#'+id).classList.add('on'); syncRail(); return; }
+  closeSheets(true); $('#scrim').classList.add('on'); $('#'+id).classList.add('on');
+}
+function closeSheets(keep){ document.querySelectorAll('.sheet.on').forEach(s=>s.classList.remove('on')); if(!keep) $('#scrim').classList.remove('on'); syncRail(); }
+function closeSheet(sh){ if(UI!=='pc') return closeSheets(); sh.classList.remove('on'); syncRail(); }
+function syncRail(){ if(UI!=='pc') return; $('#fLayers').classList.toggle('on',$('#sLayers').classList.contains('on')); $('#fFilter').classList.toggle('on',$('#sFilters').classList.contains('on')); }
+function toggleSheet(id,open){ if(UI==='pc'&&$('#'+id).classList.contains('on')) return closeSheet($('#'+id)); open(); }
 $('#scrim').onclick=()=>closeSheets();
-document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>closeSheets());
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>closeSheet(b.closest('.sheet')));
 document.querySelectorAll('.sheet').forEach(sh=>{ let y0=null; const g=sh.querySelector('.grab');
   g.addEventListener('touchstart',e=>y0=e.touches[0].clientY,{passive:true});
   g.addEventListener('touchend',e=>{ if(y0!=null&&e.changedTouches[0].clientY-y0>50) closeSheets(); y0=null; }); });
-$('#fLayers').onclick=()=>{ renderLayers(); openSheet('sLayers'); };
-$('#fFilter').onclick=openFilters;
-$('#fNear').onclick=openNear;
+$('#fLayers').onclick=()=>toggleSheet('sLayers',()=>{ renderLayers(); openSheet('sLayers'); });
+$('#fFilter').onclick=()=>toggleSheet('sFilters',openFilters);
+$('#fNear').onclick=()=>toggleSheet('sNear',openNear);
 $('#fMode').onclick=()=>{ S.globeMode=(S.globeMode+1)%MODES.length; applyMode(); toast(MODES[S.globeMode].n); };
 $('#tickPause').onclick=e=>{ const t=$('#tick'); t.classList.toggle('paused'); e.currentTarget.textContent=t.classList.contains('paused')?'▶':'❚❚'; };
 function toast(msg){ const t=$('#tip'); t.textContent=msg; t.style.display='block'; t.style.left='50%'; t.style.transform='translateX(-50%)'; t.style.top='calc(var(--st) + 70px)'; clearTimeout(toast.t); toast.t=setTimeout(()=>{t.style.display='none';t.style.transform='';},1400); }
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{ location.hash=b.dataset.tab==='carte'?'':b.dataset.tab; if(b.dataset.tab==='carte') route(); });
-addEventListener('keydown',e=>{ if(e.key==='Escape'){ closeSheets(); if(location.hash) location.hash=''; } });
+addEventListener('keydown',e=>{ if(e.key==='Escape'){ if(document.querySelector('.sheet.on')) closeSheets(); else if(location.hash) goBack(); } });
+/* Retour : revient à l'écran précédent de GAP, sinon au globe (jamais hors de l'application). */
+let navDepth=0, lastHash=location.hash;
+addEventListener('hashchange',()=>{ if(goingBack) goingBack=false; else if(location.hash!==lastHash) navDepth++; lastHash=location.hash; });
+let goingBack=false;
+function goBack(){
+  if(document.querySelector('.sheet.on')&&!location.hash){ closeSheets(); return; }
+  if(navDepth>0){ navDepth--; goingBack=true; history.back(); } else { location.hash=''; }
+}
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-back]'); if(b){ e.preventDefault(); goBack(); } });
 function route(){
   const h=location.hash.slice(1); let tab='carte';
+  document.body.classList.toggle('in-page',!!h);
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
   if(h.startsWith('ev-')){ const sid=h.slice(3); const show=e=>{ closeSheets(); renderReport(e); $('#p-report').classList.add('on'); $('#p-report').scrollTop=0; };
     const e=byId(sid); if(e) show(e); else if(S.source==='collector') Promise.all(Object.keys(S.counts).map(loadEv)).then(()=>{ const x=byId(sid); if(x&&location.hash.slice(1)===h) show(x); }); }
@@ -640,21 +693,46 @@ addEventListener('hashchange',route);
 
 /* ============ Application installable (PWA) ============ */
 let deferredInstall=null;
-const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
-function updateInstallBtn(){ $('#installBtn').style.display=isStandalone()?'none':'inline-flex'; }
-addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); deferredInstall=e; updateInstallBtn(); });
-addEventListener('appinstalled',()=>{ deferredInstall=null; updateInstallBtn(); toast('GAP est installée sur votre écran d\'accueil'); });
-$('#installBtn').onclick=async()=>{
-  if(deferredInstall){ deferredInstall.prompt(); try{ await deferredInstall.userChoice; }catch(e){} deferredInstall=null; return; }
-  const ua=navigator.userAgent, ios=/iPhone|iPad|iPod/i.test(ua), opera=/OPR|Opera/i.test(ua), samsung=/SamsungBrowser/i.test(ua);
-  $('#installBody').innerHTML=`<p style="margin:0 0 14px;color:var(--mute);font-size:13.5px">GAP s'ouvrira en plein écran depuis une icône sur votre écran d'accueil, comme une application.</p>`+
-    (ios?`<ol class="steps"><li>Ouvrez cette page dans <b>Safari</b></li><li>Touchez <b>Partager</b> (carré avec une flèche)</li><li>Choisissez <b>Sur l'écran d'accueil</b></li><li>Validez avec <b>Ajouter</b></li></ol>`
-    :opera?`<ol class="steps"><li>Touchez le menu <b>⋮</b> (ou le logo O)</li><li>Choisissez <b>Ajouter à…</b> puis <b>Écran d'accueil</b></li><li>Validez</li></ol>`
-    :samsung?`<ol class="steps"><li>Touchez le menu <b>≡</b></li><li>Choisissez <b>Ajouter page à</b> puis <b>Écran d'accueil</b></li></ol>`
-    :`<ol class="steps"><li>Touchez le menu <b>⋮</b> du navigateur</li><li>Choisissez <b>Installer l'application</b> ou <b>Ajouter à l'écran d'accueil</b></li><li>Validez</li></ol>`)+
-    `<p class="note">Si l'option n'apparaît pas, rechargez la page une fois : le navigateur doit d'abord enregistrer l'application.</p>`;
-  openSheet('sInstall');
-};
+const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: window-controls-overlay)').matches||navigator.standalone===true;
+const UI_NAME={pc:'GAP PC',mobile:'GAP mobile'};
+function updateInstallBtn(){ $('#installBtn').style.display='inline-flex'; $('#installTxt').textContent=UI_NAME[UI];
+  $('#installIco').innerHTML=UI==='pc'?'<rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>':'<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/>'; }
+addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); deferredInstall=e; });
+addEventListener('appinstalled',()=>{ deferredInstall=null; toast(UI_NAME[UI]+' est installée'); renderChooser(); });
+function switchUI(p){ try{ localStorage.setItem('ga_ui',p); }catch(e){} const q=new URLSearchParams(location.search); q.set('ui',p); location.href=location.pathname+'?'+q+location.hash; }
+function installSteps(){
+  const ua=navigator.userAgent, ios=/iPhone|iPad|iPod/i.test(ua), opera=/OPR|Opera/i.test(ua), samsung=/SamsungBrowser/i.test(ua), edge=/Edg\//.test(ua), firefox=/Firefox/i.test(ua);
+  if(UI==='pc') return firefox?'<p class="note">Firefox ne permet pas d\'installer d\'application web sur ordinateur : ouvrez cette page dans <b>Chrome</b> ou <b>Edge</b>.</p>'
+    :`<ol class="steps"><li>Cliquez sur l'icône <b>Installer</b> à droite de la barre d'adresse${edge?' (ou menu <b>…</b> → <b>Applications</b> → <b>Installer ce site en tant qu\'application</b>)':' (ou menu <b>⋮</b> → <b>Caster, enregistrer et partager</b> → <b>Installer la page en tant qu\'application</b>)'}</li><li>Validez : GAP PC s'ouvre dans sa propre fenêtre et apparaît dans le menu Démarrer / le Dock</li></ol>`;
+  return ios?`<ol class="steps"><li>Ouvrez cette page dans <b>Safari</b></li><li>Touchez <b>Partager</b></li><li>Choisissez <b>Sur l'écran d'accueil</b></li></ol>`
+    :opera?`<ol class="steps"><li>Menu <b>⋮</b> (ou logo O)</li><li><b>Ajouter à…</b> → <b>Écran d'accueil</b></li></ol>`
+    :samsung?`<ol class="steps"><li>Menu <b>≡</b></li><li><b>Ajouter page à</b> → <b>Écran d'accueil</b></li></ol>`
+    :`<ol class="steps"><li>Menu <b>⋮</b> du navigateur</li><li><b>Installer l'application</b> ou <b>Ajouter à l'écran d'accueil</b></li></ol>`;
+}
+function vcard(p,title,desc){
+  const cur=p===UI, inst=cur&&isStandalone();
+  return `<div class="vcard${cur?' cur':''}"><h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p==='pc'?'<rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>':'<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/>'}</svg>${title}${cur?'<span class="badge2">VERSION ACTUELLE</span>':''}</h3><p>${desc}</p>
+    <div class="split">${cur?`<button class="btn pri" data-install ${inst?'disabled':''}>${inst?'Installée ✓':'Installer '+title}</button>`:`<button class="btn sec" data-switch="${p}">Passer à ${title}</button>`}</div></div>`;
+}
+function renderChooser(){
+  $('#installBody').innerHTML=
+    vcard('pc','GAP PC','Pour ordinateur : navigation en haut, outils à gauche, panneaux latéraux qui restent ouverts, fiche d\'événement à droite, raccourcis clavier (L couches · F filtres · N près de vous · / recherche · R recentrer · Échap). Fenêtre dédiée sur Windows, macOS, Linux et ChromeOS.')+
+    vcard('mobile','GAP mobile','Pour téléphone et tablette : utilisable d\'une main, panneaux en bas d\'écran, onglets en bas, plein écran depuis une icône sur l\'écran d\'accueil (Android, iPhone).')+
+    `<div id="installHelp"></div><p class="note">Vous pouvez installer les deux sur le même appareil : chaque version a sa propre icône et mémorise votre choix.</p>`;
+  $('#installBody').querySelectorAll('[data-switch]').forEach(b=>b.onclick=()=>switchUI(b.dataset.switch));
+  const ib=$('#installBody').querySelector('[data-install]');
+  if(ib) ib.onclick=async()=>{ if(deferredInstall){ deferredInstall.prompt(); try{ await deferredInstall.userChoice; }catch(e){} deferredInstall=null; return; }
+    $('#installHelp').innerHTML=`<div class="card2"><h4>Installer ${UI_NAME[UI]}</h4>${installSteps()}<p class="note">Si l'option n'apparaît pas, rechargez la page une fois.</p></div>`; };
+}
+$('#installBtn').onclick=()=>{ renderChooser(); openSheet('sInstall'); };
+// Raccourcis clavier (surtout utiles sur GAP PC)
+addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey||/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName||'')||location.hash) return;
+  const k=e.key.toLowerCase();
+  if(k==='l') $('#fLayers').click(); else if(k==='f') $('#fFilter').click(); else if(k==='n') $('#fNear').click();
+  else if(k==='/'){ e.preventDefault(); if(!$('#sFilters').classList.contains('on')) openFilters(); setTimeout(()=>$('#fq')?.focus(),50); }
+  else if(k==='r'){ stopRotate(); G.pointOfView({lat:30,lng:10,altitude:2.4},900); }
+});
 updateInstallBtn();
 if('serviceWorker' in navigator && location.protocol==='https:') addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 
@@ -663,6 +741,7 @@ if('serviceWorker' in navigator && location.protocol==='https:') addEventListene
   initCountries();
   try{ initGlobe(); }catch(e){ console.error(e); $('#loading div').innerHTML='Impossible d\'initialiser le globe 3D (WebGL indisponible ?).'; return; }
   await refresh(); route();
+  if(UI==='pc'&&!location.hash){ renderLayers(); openSheet('sLayers'); }
   const L=$('#loading'); L.style.opacity=0; setTimeout(()=>L.remove(),450);
   setInterval(refresh,5*60*1000);
 })();

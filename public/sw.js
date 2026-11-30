@@ -1,7 +1,7 @@
 // Service worker GAP : l'interface s'ouvre même hors connexion (dernière version connue),
 // les données sont toujours demandées au réseau d'abord, le cache ne sert qu'en secours.
-const VERSION = 'gap-v1';
-const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
+const VERSION = 'gap-v2';
+const SHELL = ['./', './index.html', './manifest-mobile.webmanifest', './manifest-pc.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

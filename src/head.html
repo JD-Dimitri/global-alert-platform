@@ -4,7 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#05080f">
-<link rel="manifest" href="manifest.webmanifest">
+<script>
+/* Choix de version GAP PC / GAP mobile : ?ui=… > préférence mémorisée > détection (souris + écran ≥ 1024 px). */
+(function(){var p=null;try{p=new URLSearchParams(location.search).get('ui');if(p==='pc'||p==='mobile')localStorage.setItem('ga_ui',p);else p=localStorage.getItem('ga_ui');}catch(e){}
+if(p!=='pc'&&p!=='mobile')p=(matchMedia('(pointer:fine)').matches&&innerWidth>=1024)?'pc':'mobile';
+document.documentElement.dataset.ui=p;var l=document.createElement('link');l.rel='manifest';l.id='manifestLink';l.href='manifest-'+p+'.webmanifest';document.head.appendChild(l);})();
+</script>
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -89,9 +94,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .btn.sec{background:var(--panel2);border:1px solid var(--line)}
 .btn:disabled{opacity:.4}
 .done{color:var(--accent);font-weight:600;padding:7px 12px;border-radius:999px;background:var(--panel2)}
-@media(min-width:900px){
-  .sheet{left:auto;right:16px;bottom:16px;top:auto;width:420px;border-radius:20px;border:1px solid var(--line);max-height:calc(100vh - 32px)}
-  .sheet.on{transform:none}
+@media(min-width:620px){
+  html[data-ui=mobile] .sheet{left:50%;right:auto;width:580px;transform:translate(-50%,105%)}
+  html[data-ui=mobile] .sheet.on{transform:translate(-50%,0)}
 }
 /* Segmented */
 .seg{display:flex;background:var(--panel2);border-radius:14px;padding:4px;margin-bottom:14px}
